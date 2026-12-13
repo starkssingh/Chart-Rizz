@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minimum variance and risk parity: principles, maths and uses | Chart Rizz</title>
+<meta name="claude:search" content="Minimum-variance and risk-parity portfolios allocate by risk rather than by forecast returns. Minimum variance seeks the lowest possible volatility; risk parity makes each asset contribute equally to total risk.">
+<meta name="description" content="Minimum-variance and risk-parity portfolios allocate by risk rather than by forecast returns. Minimum variance seeks the lowest possible volatility; risk parity makes each asset contribute equally to total risk.">
+<link rel="canonical" href="https://chartrizz.in/models/risk-parity.html">
+<meta property="og:title" content="Minimum variance and risk parity: principles, maths and uses | Chart Rizz">
+<meta property="og:description" content="Minimum-variance and risk-parity portfolios allocate by risk rather than by forecast returns. Minimum variance seeks the lowest possible volatility; risk parity makes each asset contribute equally to total risk.">
+<meta property="og:image" content="https://chartrizz.in/assets/img/logo-256.png">
+<link rel="icon" href="../assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true}],throwOnError:false})"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/img/logo-256.png" alt="">Chart Rizz</a>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="../index.html#learn">Academy</a>
+      <a href="index.html" aria-current="page">Library</a>
+      <a href="../lab/monte-carlo.html">Lab</a>
+      <a href="../index.html#live">Live</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap docwrap">
+<aside class="docnav" aria-label="All models"><details><summary>All 38 models</summary>
+<p>Foundations</p><ul>
+<li><a href="returns.html">Returns and log returns</a></li>
+<li><a href="stationarity.html">Stationarity tests (ADF, KPSS)</a></li>
+<li><a href="acf-pacf.html">ACF and PACF</a></li>
+<li><a href="decomposition.html">Decomposition (STL)</a></li>
+<li><a href="moving-averages.html">Moving averages and EMA</a></li>
+<li><a href="holt-winters.html">Exponential smoothing (Holt-Winters)</a></li>
+</ul>
+<p>Forecasting models</p><ul>
+<li><a href="arma.html">AR, MA and ARMA</a></li>
+<li><a href="arima.html">ARIMA and SARIMA</a></li>
+<li><a href="var.html">VAR for several assets</a></li>
+<li><a href="cointegration.html">Cointegration and pairs trading</a></li>
+<li><a href="kalman.html">Kalman filter</a></li>
+<li><a href="granger.html">Granger causality</a></li>
+</ul>
+<p>Volatility</p><ul>
+<li><a href="realised-vol.html">Realised volatility and the volatility cone</a></li>
+<li><a href="ewma.html">EWMA (RiskMetrics)</a></li>
+<li><a href="garch.html">GARCH, EGARCH and GJR</a></li>
+<li><a href="range-vol.html">Range estimators (Parkinson, Garman-Klass)</a></li>
+</ul>
+<p>Regimes and structure</p><ul>
+<li><a href="hmm.html">Hidden Markov Models</a></li>
+<li><a href="markov-switching.html">Markov-switching regression</a></li>
+<li><a href="change-point.html">Change-point detection</a></li>
+<li><a href="hurst.html">Hurst exponent</a></li>
+<li><a href="spectral.html">Spectral analysis and wavelets</a></li>
+</ul>
+<p>Simulation and risk</p><ul>
+<li><a href="gbm.html">Monte Carlo with GBM</a></li>
+<li><a href="trade-monte-carlo.html">Trade Monte Carlo and bootstrap</a></li>
+<li><a href="jump-diffusion.html">Jump diffusion</a></li>
+<li><a href="ornstein-uhlenbeck.html">Ornstein-Uhlenbeck mean reversion</a></li>
+<li><a href="var-cvar.html">VaR and CVaR</a></li>
+<li><a href="copulas.html">Copulas</a></li>
+</ul>
+<p>Machine learning</p><ul>
+<li><a href="rolling-beta.html">Rolling regression and beta</a></li>
+<li><a href="tree-models.html">Tree models with walk-forward testing</a></li>
+<li><a href="deep-learning.html">LSTM and Transformers, honestly</a></li>
+<li><a href="overfitting.html">Overfitting and the deflated Sharpe ratio</a></li>
+</ul>
+<p>Portfolio analysis</p><ul>
+<li><a href="mean-variance.html">Mean-variance optimisation</a></li>
+<li><a href="efficient-frontier.html">Efficient frontier</a></li>
+<li><a href="risk-parity.html" aria-current="page">Minimum variance and risk parity</a></li>
+<li><a href="black-litterman.html">Black-Litterman</a></li>
+<li><a href="correlation-clustering.html">Correlation and hierarchical clustering</a></li>
+<li><a href="performance.html">Rolling Sharpe and drawdown analytics</a></li>
+<li><a href="factor-exposure.html">Factor exposure (CAPM, Fama-French)</a></li>
+</ul>
+</details></aside>
+<article class="doc">
+  <p class="crumb"><a href="index.html">Model library</a> / Portfolio analysis / model 34 of 38</p>
+  <h1>Minimum variance and risk parity</h1>
+  <p class="lead">Minimum-variance and risk-parity portfolios allocate by risk rather than by forecast returns. Minimum variance seeks the lowest possible volatility; risk parity makes each asset contribute equally to total risk.</p>
+  <div class="row">
+    <a class="btn" href="coming-soon.html#risk-parity">Test this model</a>
+    <a class="btn ghost" href="#code">See the Python sketch</a>
+  </div>
+  <h2 id="idea">The idea</h2>
+  <p>An equal-rupee portfolio of equity and gold is not balanced in risk: the more volatile asset dominates the swings. Risk parity sizes each asset so each contributes the same share of portfolio risk.</p><p>Because neither method needs expected returns, both avoid the biggest source of error in mean-variance optimisation.</p><p>A simple approximation is inverse-volatility weighting. Full risk parity also accounts for correlations between assets.</p>
+  <h2 id="maths">The maths</h2>
+  <figure class="eq"><figcaption>Minimum-variance weights, unconstrained</figcaption><div>\[w = \frac{\Sigma^{-1}\mathbf 1}{\mathbf 1^\top \Sigma^{-1}\mathbf 1}\]</div></figure><figure class="eq"><figcaption>Risk contribution of asset i</figcaption><div>\[RC_i = \frac{w_i (\Sigma w)_i}{\sqrt{w^\top \Sigma w}}\]</div></figure><figure class="eq"><figcaption>Risk parity condition</figcaption><div>\[RC_i = \frac{\sigma_p}{n}\quad \text{for every } i\]</div></figure>
+  <h2 id="reading">How to read the results</h2>
+  <ul><li>Compare each asset&#x27;s share of capital with its share of risk; they differ a lot in typical portfolios.</li><li>Low-volatility assets get large weights; check that&#x27;s acceptable.</li><li>Re-run regularly: weights move as volatilities and correlations change.</li></ul>
+  <h2 id="uses">Where traders use it</h2>
+  <ul><li>Balanced portfolios of equity, gold and debt without return forecasts.</li><li>Allocating capital across several trading strategies.</li><li>A robust benchmark for any optimised allocation.</li></ul>
+  <h2 id="pitfalls">Watch out for</h2>
+  <ul><li>Classic risk parity needs leverage to reach equity-like returns.</li><li>Correlations jump in crises, upsetting the balance just when it matters.</li><li>It is only as good as the volatility and correlation estimates.</li></ul>
+  <h2 id="code">Python sketch</h2>
+  <p class="small muted">In the sketches, <code>px</code> is a pandas Series of daily closing prices, <code>logret = np.log(px).diff().dropna()</code> its daily log returns, <code>prices</code> and <code>rets</code> are DataFrames with one column per asset, and <code>ohlc</code> has open, high, low and close columns. Imports: <code>import numpy as np, pandas as pd</code>.</p>
+  <div class="code"><button type="button" class="copy">Copy</button><pre><code>from scipy.optimize import minimize
+
+cov = rets.cov().values * 252
+def risk_gap(w):
+    port = np.sqrt(w @ cov @ w)
+    rc = w * (cov @ w) / port                  # each asset&#x27;s risk contribution
+    return ((rc - port / len(w)) ** 2).sum()
+
+n = cov.shape[0]
+res = minimize(risk_gap, np.ones(n) / n, bounds=[(0, 1)] * n,
+               constraints={&quot;type&quot;: &quot;eq&quot;, &quot;fun&quot;: lambda w: w.sum() - 1})
+print(dict(zip(rets.columns, res.x.round(3))))</code></pre></div>
+  
+  <div class="testbox">
+    <div><h3>Try Minimum variance and risk parity on real data</h3><p class="muted">The online tool for this model is on its way. New accounts will get 3 free analyses.</p></div>
+    <a class="btn" href="coming-soon.html#risk-parity">Test this model</a>
+  </div>
+  <h2>Related models</h2>
+  <div class="rels"><a class="rel" href="mean-variance.html"><b>Mean-variance optimisation</b><span>Find the mix of assets with the best return for the risk you accept.</span></a><a class="rel" href="ewma.html"><b>EWMA (RiskMetrics)</b><span>A volatility estimate that weights recent days more.</span></a><a class="rel" href="correlation-clustering.html"><b>Correlation and hierarchical clustering</b><span>Group holdings by how they really move, and spot hidden concentration.</span></a></div>
+  <nav class="pn" aria-label="Previous and next model"><a href="efficient-frontier.html"><span>Previous</span>Efficient frontier</a><a class="next" href="black-litterman.html"><span>Next</span>Black-Litterman</a></nav>
+</article>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <p><span class="reg">Chart Rizz</span> · chartrizz.in · © <span id="year"></span></p>
+      <p>Registered name and SEBI registration number: to be added before launch.</p>
+      <p>Model documentation is for education. It is not investment advice or a recommendation to trade any instrument.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="index.html">Model library</a>
+      <a href="../lab/monte-carlo.html">Monte Carlo simulator</a>
+      <a href="../legal/disclaimer.html">Disclaimer</a>
+      <a href="https://www.youtube.com/@chart_rizz_in">YouTube</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/js/site.js?v=2"></script>
+</body>
+</html>

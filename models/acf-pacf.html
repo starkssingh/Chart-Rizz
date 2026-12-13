@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACF and PACF: principles, maths and uses | Chart Rizz</title>
+<meta name="claude:search" content="The autocorrelation function (ACF) measures how much today&#x27;s value is related to values 1, 2, 3 or more periods ago. The partial autocorrelation (PACF) shows the same thing with the shorter lags&#x27; influence removed.">
+<meta name="description" content="The autocorrelation function (ACF) measures how much today&#x27;s value is related to values 1, 2, 3 or more periods ago. The partial autocorrelation (PACF) shows the same thing with the shorter lags&#x27; influence removed.">
+<link rel="canonical" href="https://chartrizz.in/models/acf-pacf.html">
+<meta property="og:title" content="ACF and PACF: principles, maths and uses | Chart Rizz">
+<meta property="og:description" content="The autocorrelation function (ACF) measures how much today&#x27;s value is related to values 1, 2, 3 or more periods ago. The partial autocorrelation (PACF) shows the same thing with the shorter lags&#x27; influence removed.">
+<meta property="og:image" content="https://chartrizz.in/assets/img/logo-256.png">
+<link rel="icon" href="../assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true}],throwOnError:false})"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/img/logo-256.png" alt="">Chart Rizz</a>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="../index.html#learn">Academy</a>
+      <a href="index.html" aria-current="page">Library</a>
+      <a href="../lab/monte-carlo.html">Lab</a>
+      <a href="../index.html#live">Live</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap docwrap">
+<aside class="docnav" aria-label="All models"><details><summary>All 38 models</summary>
+<p>Foundations</p><ul>
+<li><a href="returns.html">Returns and log returns</a></li>
+<li><a href="stationarity.html">Stationarity tests (ADF, KPSS)</a></li>
+<li><a href="acf-pacf.html" aria-current="page">ACF and PACF</a></li>
+<li><a href="decomposition.html">Decomposition (STL)</a></li>
+<li><a href="moving-averages.html">Moving averages and EMA</a></li>
+<li><a href="holt-winters.html">Exponential smoothing (Holt-Winters)</a></li>
+</ul>
+<p>Forecasting models</p><ul>
+<li><a href="arma.html">AR, MA and ARMA</a></li>
+<li><a href="arima.html">ARIMA and SARIMA</a></li>
+<li><a href="var.html">VAR for several assets</a></li>
+<li><a href="cointegration.html">Cointegration and pairs trading</a></li>
+<li><a href="kalman.html">Kalman filter</a></li>
+<li><a href="granger.html">Granger causality</a></li>
+</ul>
+<p>Volatility</p><ul>
+<li><a href="realised-vol.html">Realised volatility and the volatility cone</a></li>
+<li><a href="ewma.html">EWMA (RiskMetrics)</a></li>
+<li><a href="garch.html">GARCH, EGARCH and GJR</a></li>
+<li><a href="range-vol.html">Range estimators (Parkinson, Garman-Klass)</a></li>
+</ul>
+<p>Regimes and structure</p><ul>
+<li><a href="hmm.html">Hidden Markov Models</a></li>
+<li><a href="markov-switching.html">Markov-switching regression</a></li>
+<li><a href="change-point.html">Change-point detection</a></li>
+<li><a href="hurst.html">Hurst exponent</a></li>
+<li><a href="spectral.html">Spectral analysis and wavelets</a></li>
+</ul>
+<p>Simulation and risk</p><ul>
+<li><a href="gbm.html">Monte Carlo with GBM</a></li>
+<li><a href="trade-monte-carlo.html">Trade Monte Carlo and bootstrap</a></li>
+<li><a href="jump-diffusion.html">Jump diffusion</a></li>
+<li><a href="ornstein-uhlenbeck.html">Ornstein-Uhlenbeck mean reversion</a></li>
+<li><a href="var-cvar.html">VaR and CVaR</a></li>
+<li><a href="copulas.html">Copulas</a></li>
+</ul>
+<p>Machine learning</p><ul>
+<li><a href="rolling-beta.html">Rolling regression and beta</a></li>
+<li><a href="tree-models.html">Tree models with walk-forward testing</a></li>
+<li><a href="deep-learning.html">LSTM and Transformers, honestly</a></li>
+<li><a href="overfitting.html">Overfitting and the deflated Sharpe ratio</a></li>
+</ul>
+<p>Portfolio analysis</p><ul>
+<li><a href="mean-variance.html">Mean-variance optimisation</a></li>
+<li><a href="efficient-frontier.html">Efficient frontier</a></li>
+<li><a href="risk-parity.html">Minimum variance and risk parity</a></li>
+<li><a href="black-litterman.html">Black-Litterman</a></li>
+<li><a href="correlation-clustering.html">Correlation and hierarchical clustering</a></li>
+<li><a href="performance.html">Rolling Sharpe and drawdown analytics</a></li>
+<li><a href="factor-exposure.html">Factor exposure (CAPM, Fama-French)</a></li>
+</ul>
+</details></aside>
+<article class="doc">
+  <p class="crumb"><a href="index.html">Model library</a> / Time series · Foundations / model 3 of 38</p>
+  <h1>ACF and PACF</h1>
+  <p class="lead">The autocorrelation function (ACF) measures how much today&#x27;s value is related to values 1, 2, 3 or more periods ago. The partial autocorrelation (PACF) shows the same thing with the shorter lags&#x27; influence removed.</p>
+  <div class="row">
+    <a class="btn" href="coming-soon.html#acf-pacf">Test this model</a>
+    <a class="btn ghost" href="#code">See the Python sketch</a>
+  </div>
+  <h2 id="idea">The idea</h2>
+  <p>If returns had memory, yesterday&#x27;s move would tell you something about today&#x27;s. The ACF measures that link at each lag; for most liquid markets it is close to zero, which is the statistical face of an efficient market.</p><p>Squared or absolute returns tell a different story. Their ACF stays positive for weeks, because big moves cluster together. That is volatility clustering, the reason GARCH exists.</p><p>The PACF isolates the direct effect of each lag. It is the classic tool for choosing the order of an AR model.</p>
+  <h2 id="maths">The maths</h2>
+  <figure class="eq"><figcaption>Autocorrelation at lag k</figcaption><div>\[\rho_k = \frac{\operatorname{Cov}(r_t, r_{t-k})}{\operatorname{Var}(r_t)}\]</div></figure><figure class="eq"><figcaption>Approximate 95% band for zero correlation</figcaption><div>\[\pm \frac{1.96}{\sqrt{n}}\]</div></figure><figure class="eq"><figcaption>Ljung-Box test of the first h lags together</figcaption><div>\[Q = n(n+2)\sum_{k=1}^{h}\frac{\hat\rho_k^2}{n-k}\]</div></figure>
+  <h2 id="reading">How to read the results</h2>
+  <ul><li>Bars inside the shaded band are consistent with zero correlation.</li><li>One bar out of 20 will cross the band by chance, so look for patterns, not single spikes.</li><li>For ARMA order: a PACF that cuts off after lag p suggests AR(p); an ACF that cuts off after lag q suggests MA(q).</li></ul>
+  <h2 id="uses">Where traders use it</h2>
+  <ul><li>Checking whether gold or Nifty returns carry any short-term predictability.</li><li>Confirming volatility clustering before fitting GARCH.</li><li>Checking a model&#x27;s residuals: good residuals look like noise.</li><li>Spotting bid-ask bounce in intraday data, which shows up as negative lag-1 autocorrelation.</li></ul>
+  <h2 id="pitfalls">Watch out for</h2>
+  <ul><li>With many lags you&#x27;ll find some significant ones by luck alone.</li><li>ACF only sees linear links; non-linear dependence can hide behind near-zero bars.</li><li>A tiny but significant autocorrelation is often too small to trade after costs.</li></ul>
+  <h2 id="code">Python sketch</h2>
+  <p class="small muted">In the sketches, <code>px</code> is a pandas Series of daily closing prices, <code>logret = np.log(px).diff().dropna()</code> its daily log returns, <code>prices</code> and <code>rets</code> are DataFrames with one column per asset, and <code>ohlc</code> has open, high, low and close columns. Imports: <code>import numpy as np, pandas as pd</code>.</p>
+  <div class="code"><button type="button" class="copy">Copy</button><pre><code>from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
+from statsmodels.stats.diagnostic import acorr_ljungbox
+
+plot_acf(logret, lags=30)
+plot_pacf(logret, lags=30)
+plot_acf(logret**2, lags=30)        # volatility clustering shows up here
+print(acorr_ljungbox(logret, lags=[10, 20]))</code></pre></div>
+  
+  <div class="testbox">
+    <div><h3>Try ACF and PACF on real data</h3><p class="muted">The online tool for this model is on its way. New accounts will get 3 free analyses.</p></div>
+    <a class="btn" href="coming-soon.html#acf-pacf">Test this model</a>
+  </div>
+  <h2>Related models</h2>
+  <div class="rels"><a class="rel" href="arma.html"><b>AR, MA and ARMA</b><span>The building blocks of time series forecasting, fitted to real prices.</span></a><a class="rel" href="garch.html"><b>GARCH, EGARCH and GJR</b><span>Model volatility clustering and the bigger reaction to bad news.</span></a><a class="rel" href="returns.html"><b>Returns and log returns</b><span>Turn prices into returns, and see why log returns add up neatly over time.</span></a></div>
+  <nav class="pn" aria-label="Previous and next model"><a href="stationarity.html"><span>Previous</span>Stationarity tests (ADF, KPSS)</a><a class="next" href="decomposition.html"><span>Next</span>Decomposition (STL)</a></nav>
+</article>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <p><span class="reg">Chart Rizz</span> · chartrizz.in · © <span id="year"></span></p>
+      <p>Registered name and SEBI registration number: to be added before launch.</p>
+      <p>Model documentation is for education. It is not investment advice or a recommendation to trade any instrument.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="index.html">Model library</a>
+      <a href="../lab/monte-carlo.html">Monte Carlo simulator</a>
+      <a href="../legal/disclaimer.html">Disclaimer</a>
+      <a href="https://www.youtube.com/@chart_rizz_in">YouTube</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/js/site.js?v=2"></script>
+</body>
+</html>

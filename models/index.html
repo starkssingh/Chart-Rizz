@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model library: 38 time series and portfolio models | Chart Rizz</title>
+<meta name="claude:search" content="38 time series and portfolio models for traders, each explained with its principle, maths, how to read it, trading uses, pitfalls and a Python sketch.">
+<meta name="description" content="38 time series and portfolio models for traders, each explained with its principle, maths, how to read it, trading uses, pitfalls and a Python sketch.">
+<link rel="canonical" href="https://chartrizz.in/models/index.html">
+<meta property="og:title" content="Model library: 38 time series and portfolio models | Chart Rizz">
+<meta property="og:description" content="38 time series and portfolio models for traders, each explained with its principle, maths, how to read it, trading uses, pitfalls and a Python sketch.">
+<meta property="og:image" content="https://chartrizz.in/assets/img/logo-256.png">
+<link rel="icon" href="../assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=2">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/img/logo-256.png" alt="">Chart Rizz</a>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="../index.html#learn">Academy</a>
+      <a href="index.html" aria-current="page">Library</a>
+      <a href="../lab/monte-carlo.html">Lab</a>
+      <a href="../index.html#live">Live</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section style="padding-top:44px">
+  <div class="wrap">
+    <h1>Model library</h1>
+    <p class="lead">38 models every quant trader should know, from returns and stationarity to GARCH, Hidden Markov Models and portfolio optimisation. Each page explains the idea, the maths, how to read the results, where traders use it, what to watch out for, and a short Python sketch.</p>
+    <nav class="jump" aria-label="Model groups"><a href="#foundations">Foundations</a><a href="#forecasting-models">Forecasting models</a><a href="#volatility">Volatility</a><a href="#regimes-and-structure">Regimes and structure</a><a href="#simulation-and-risk">Simulation and risk</a><a href="#machine-learning">Machine learning</a><a href="#portfolio-analysis">Portfolio analysis</a></nav>
+    <h2 id="foundations">Foundations</h2><div class="mgrid"><a class="mcard" href="returns.html"><span class="n">1</span><b>Returns and log returns</b><span>Turn prices into returns, and see why log returns add up neatly over time.</span></a><a class="mcard" href="stationarity.html"><span class="n">2</span><b>Stationarity tests (ADF, KPSS)</b><span>Check whether a series has a stable mean and variance before you model it.</span></a><a class="mcard" href="acf-pacf.html"><span class="n">3</span><b>ACF and PACF</b><span>Measure how much today&#x27;s move depends on past moves, lag by lag.</span></a><a class="mcard" href="decomposition.html"><span class="n">4</span><b>Decomposition (STL)</b><span>Split a series into trend, seasonality and noise.</span></a><a class="mcard" href="moving-averages.html"><span class="n">5</span><b>Moving averages and EMA</b><span>Smooth prices and measure how fast each average reacts.</span></a><a class="mcard" href="holt-winters.html"><span class="n">6</span><b>Exponential smoothing (Holt-Winters)</b><span>Forecast with level, trend and seasonal components that update as data arrives.</span></a></div><h2 id="forecasting-models">Forecasting models</h2><div class="mgrid"><a class="mcard" href="arma.html"><span class="n">7</span><b>AR, MA and ARMA</b><span>The building blocks of time series forecasting, fitted to real prices.</span></a><a class="mcard" href="arima.html"><span class="n">8</span><b>ARIMA and SARIMA</b><span>Forecast non-stationary and seasonal series, with honest error bands.</span></a><a class="mcard" href="var.html"><span class="n">9</span><b>VAR for several assets</b><span>Model how gold, the rupee and Nifty move together and feed into each other.</span></a><a class="mcard" href="cointegration.html"><span class="n">10</span><b>Cointegration and pairs trading</b><span>Find pairs that drift apart and come back, and test the spread.</span></a><a class="mcard" href="kalman.html"><span class="n">11</span><b>Kalman filter</b><span>Track a hedge ratio or trend that changes over time.</span></a><a class="mcard" href="granger.html"><span class="n">12</span><b>Granger causality</b><span>Test whether one market&#x27;s past helps predict another&#x27;s future.</span></a></div><h2 id="volatility">Volatility</h2><div class="mgrid"><a class="mcard" href="realised-vol.html"><span class="n">13</span><b>Realised volatility and the volatility cone</b><span>See whether today&#x27;s volatility is high or low for this time horizon.</span></a><a class="mcard" href="ewma.html"><span class="n">14</span><b>EWMA (RiskMetrics)</b><span>A volatility estimate that weights recent days more.</span></a><a class="mcard" href="garch.html"><span class="n">15</span><b>GARCH, EGARCH and GJR</b><span>Model volatility clustering and the bigger reaction to bad news.</span></a><a class="mcard" href="range-vol.html"><span class="n">16</span><b>Range estimators (Parkinson, Garman-Klass)</b><span>Estimate volatility from high, low, open and close, not just closes.</span></a></div><h2 id="regimes-and-structure">Regimes and structure</h2><div class="mgrid"><a class="mcard" href="hmm.html"><span class="n">17</span><b>Hidden Markov Models</b><span>Label each period as trending, ranging or volatile, and see how regimes switch.</span></a><a class="mcard" href="markov-switching.html"><span class="n">18</span><b>Markov-switching regression</b><span>Let a model&#x27;s behaviour change when the market&#x27;s regime changes.</span></a><a class="mcard" href="change-point.html"><span class="n">19</span><b>Change-point detection</b><span>Find the dates where a series&#x27; behaviour broke.</span></a><a class="mcard" href="hurst.html"><span class="n">20</span><b>Hurst exponent</b><span>Measure whether a market tends to trend or to snap back.</span></a><a class="mcard" href="spectral.html"><span class="n">21</span><b>Spectral analysis and wavelets</b><span>Look for cycles hidden in price data, and check whether they&#x27;re real.</span></a></div><h2 id="simulation-and-risk">Simulation and risk</h2><div class="mgrid"><a class="mcard" href="gbm.html"><span class="n">22</span><b>Monte Carlo with GBM</b><span>Simulate thousands of possible price paths from an asset&#x27;s volatility.</span></a><a class="mcard" href="trade-monte-carlo.html"><span class="n">23</span><b>Trade Monte Carlo and bootstrap</b><span>Replay a strategy thousands of times to see its range of outcomes.</span><em>Live tool</em></a><a class="mcard" href="jump-diffusion.html"><span class="n">24</span><b>Jump diffusion</b><span>Add sudden gaps to price simulations, as real markets have.</span></a><a class="mcard" href="ornstein-uhlenbeck.html"><span class="n">25</span><b>Ornstein-Uhlenbeck mean reversion</b><span>Model a spread that pulls back to its average, and how fast.</span></a><a class="mcard" href="var-cvar.html"><span class="n">26</span><b>VaR and CVaR</b><span>Estimate how much you could lose on a bad day, and on the worst days.</span></a><a class="mcard" href="copulas.html"><span class="n">27</span><b>Copulas</b><span>Model how assets crash together in the tails, not just on average.</span></a></div><h2 id="machine-learning">Machine learning</h2><div class="mgrid"><a class="mcard" href="rolling-beta.html"><span class="n">28</span><b>Rolling regression and beta</b><span>Track how an asset&#x27;s sensitivity to the market changes over time.</span></a><a class="mcard" href="tree-models.html"><span class="n">29</span><b>Tree models with walk-forward testing</b><span>Random forests and gradient boosting, tested the way markets actually unfold.</span></a><a class="mcard" href="deep-learning.html"><span class="n">30</span><b>LSTM and Transformers, honestly</b><span>What deep learning can and cannot do on price data.</span></a><a class="mcard" href="overfitting.html"><span class="n">31</span><b>Overfitting and the deflated Sharpe ratio</b><span>Check whether a backtest&#x27;s Sharpe ratio survives the number of ideas you tried.</span></a></div><h2 id="portfolio-analysis">Portfolio analysis</h2><div class="mgrid"><a class="mcard" href="mean-variance.html"><span class="n">32</span><b>Mean-variance optimisation</b><span>Find the mix of assets with the best return for the risk you accept.</span></a><a class="mcard" href="efficient-frontier.html"><span class="n">33</span><b>Efficient frontier</b><span>See every best-possible portfolio on one curve, and where yours sits.</span></a><a class="mcard" href="risk-parity.html"><span class="n">34</span><b>Minimum variance and risk parity</b><span>Build portfolios where each asset contributes equal risk.</span></a><a class="mcard" href="black-litterman.html"><span class="n">35</span><b>Black-Litterman</b><span>Blend market weights with your own views in a disciplined way.</span></a><a class="mcard" href="correlation-clustering.html"><span class="n">36</span><b>Correlation and hierarchical clustering</b><span>Group holdings by how they really move, and spot hidden concentration.</span></a><a class="mcard" href="performance.html"><span class="n">37</span><b>Rolling Sharpe and drawdown analytics</b><span>Track a portfolio&#x27;s risk-adjusted return and drawdowns over time.</span></a><a class="mcard" href="factor-exposure.html"><span class="n">38</span><b>Factor exposure (CAPM, Fama-French)</b><span>Measure how much of your return comes from market, size and value.</span></a></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <p><span class="reg">Chart Rizz</span> · chartrizz.in · © <span id="year"></span></p>
+      <p>Registered name and SEBI registration number: to be added before launch.</p>
+      <p>Model documentation is for education. It is not investment advice or a recommendation to trade any instrument.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="index.html">Model library</a>
+      <a href="../lab/monte-carlo.html">Monte Carlo simulator</a>
+      <a href="../legal/disclaimer.html">Disclaimer</a>
+      <a href="https://www.youtube.com/@chart_rizz_in">YouTube</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/js/site.js?v=2"></script>
+</body>
+</html>

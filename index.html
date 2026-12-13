@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chart Rizz: charts, data and discipline for traders</title>
+<meta name="claude:search" content="Home page of Chart Rizz, a trading education site for Indian traders built on statistics. A live Monte Carlo fan chart in gold on matte black lets visitors move win rate, reward to risk and risk per trade, followed by a learning academy path, an index of 31 time series topics, free and Pro tool plans, live season reports and community links.">
+<meta name="description" content="Learn trading with statistics: Monte Carlo, regimes, volatility and risk. Free lessons, 31 time series topics with open code, and online tools for Indian traders.">
+<link rel="icon" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css?v=2">
+<style>
+.hero h1{max-width:13ch}
+.hero .lead{margin-bottom:24px}
+.stage .cap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:6px}
+.stage .cap b{font:700 18px var(--display);font-stretch:110%}
+.stage .cap span{font-size:14px;color:var(--muted)}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:10px;overflow:hidden;margin-top:12px}
+.mini div{background:var(--bg);padding:10px 12px}
+.mini span{display:block;font-size:13px;color:var(--muted)}
+.mini b{font:700 22px var(--display);font-stretch:110%;font-variant-numeric:tabular-nums}
+.mini b.good{color:var(--spark)}.mini b.bad{color:var(--loss)}
+.intro{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end}
+.intro p{margin:0}
+.live-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:28px}
+@media(max-width:860px){.live-grid{grid-template-columns:minmax(0,1fr)}}
+.ledger{width:100%;border-collapse:collapse;font-size:14.5px}
+.ledger th{text-align:left;color:var(--muted);font-weight:500;border-bottom:1px solid var(--line);padding:8px 6px}
+.ledger td{border-bottom:1px solid var(--line);padding:10px 6px;color:var(--muted)}
+.about{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:36px;align-items:center}
+@media(max-width:700px){.about{grid-template-columns:minmax(0,1fr)}}
+.about img{width:200px;border-radius:50%;border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="assets/img/logo-256.png" alt="">Chart Rizz</a>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="#learn">Academy</a>
+      <a href="models/index.html">Library</a>
+      <a href="lab/monte-carlo.html">Lab</a>
+      <a href="#live">Live</a>
+      <a href="#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>See a thousand futures of your strategy before you risk a rupee.</h1>
+      <p class="lead">Chart Rizz teaches trading with statistics: Monte Carlo, market regimes, volatility and risk, explained simply, with every model's code open on GitHub.</p>
+      <div class="row">
+        <a class="btn" href="lab/monte-carlo.html">Open the full simulator</a>
+        <a class="btn ghost" href="#learn">Start learning</a>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="cap"><b id="hfind">Your strategy, replayed 600 times</b><span>200 trades from ₹1,00,000</span></div>
+      <svg id="hfan" role="img" aria-label="Live Monte Carlo fan chart of 600 simulated equity curves"></svg>
+      <div class="ctrls">
+        <label for="hw">Win rate <output id="hwo">40%</output><input type="range" id="hw" min="20" max="80" step="1" value="40"></label>
+        <label for="hr">Reward to risk <output id="hro">1 : 1.6</output><input type="range" id="hr" min="0.5" max="4" step="0.1" value="1.6"></label>
+        <label for="hk">Risk per trade <output id="hko">2%</output><input type="range" id="hk" min="0.25" max="10" step="0.25" value="2"></label>
+      </div>
+      <div class="mini">
+        <div><span>End in profit</span><b id="m1">–</b></div>
+        <div><span>Typical drawdown</span><b id="m2" class="bad">–</b></div>
+        <div><span>Risk of ruin</span><b id="m3">–</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="learn">
+  <div class="wrap">
+    <div class="intro">
+      <div>
+        <h2>Chart Rizz Academy</h2>
+        <p class="lead">Free lessons from your first chart to your first strategy, with Indian examples in rupees, NSE and MCX. Short chapters, a quiz after each module, and a certificate at the end.</p>
+      </div>
+    </div>
+    <ol class="path">
+      <li><b>Market basics</b><p>How exchanges, orders and brokers work in India.</p></li>
+      <li><b>Technical analysis</b><p>Candles, trend, EMAs, ADX and what they measure.</p></li>
+      <li><b>Futures and options</b><p>Margin, lots, expiry and the Greeks.</p></li>
+      <li><b>MCX gold</b><p>Petal, Ten, Mini and Gold contracts, and what moves them.</p></li>
+      <li><b>Risk management</b><p>Position size, drawdown and risk of ruin.</p></li>
+      <li><b>Trading psychology</b><p>Streaks, tilt and rules you can keep.</p></li>
+      <li><b>Personal finance</b><p>Where trading fits in the rest of your money.</p></li>
+    </ol>
+    <p class="muted small" style="margin-top:18px">Module one opens first; the rest follow week by week.</p>
+  </div>
+</section>
+
+<section id="library">
+  <div class="wrap">
+    <h2>Model library</h2>
+    <p class="lead"><span id="libcount">38</span> time series and portfolio models every quant trader should know. Each gets the intuition, the maths, a worked gold or Nifty example, a Python notebook on GitHub, and an online tool. Click any model to read how it works, or <a href="models/index.html">browse the full library</a>.</p>
+    <div class="lib" id="lib"></div>
+  </div>
+</section>
+
+<section id="lab">
+  <div class="wrap">
+    <h2>The Lab</h2>
+    <p class="lead">Every model in the library as a working tool. The code is free forever; Pro is for running the tools at full size on your own data.</p>
+    <div class="grid2" style="margin-top:28px">
+      <div class="card plan">
+        <h3>Free</h3>
+        <p class="muted">For learning and quick checks.</p>
+        <ul><li>All lessons and notebooks</li><li>3 free analyses with any model when you sign up</li><li>The Monte Carlo simulator, unlimited</li></ul>
+        <div class="row" style="margin-top:20px"><a class="btn" href="lab/monte-carlo.html">Try the Monte Carlo simulator</a></div>
+      </div>
+      <div class="card plan pro">
+        <h3>Pro</h3>
+        <p class="muted">For traders who test their own strategies. Pricing at launch.</p>
+        <ul><li>Unlimited analyses with every model</li><li>Upload your own price, trade or portfolio data</li><li>Saved runs and exports</li><li>New models as they ship</li></ul>
+        <div class="row" style="margin-top:20px"><button class="btn ghost" aria-disabled="true" disabled>Pro opens soon</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="live">
+  <div class="wrap">
+    <h2>Live sessions and season reports</h2>
+    <p class="lead">We trade on camera and log every call with its entry, stop-loss, target, outcome and timestamp, losses included. Season track records are verified through SEBI's PaRRVA before we publish them.</p>
+    <div class="live-grid">
+      <div>
+        <h3>Season reports</h3>
+        <div class="empty">The first season report publishes when season one closes and its figures are verified.</div>
+      </div>
+      <div>
+        <h3>Call archive</h3>
+        <table class="ledger">
+          <thead><tr><th>Date</th><th>Instrument</th><th>Entry</th><th>Stop</th><th>Target</th><th>Result</th></tr></thead>
+          <tbody><tr><td colspan="6">Calls appear here once live sessions begin.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="row" style="margin-top:28px">
+      <a class="btn" href="https://www.youtube.com/@chart_rizz_in">Watch on YouTube</a>
+      <button class="btn ghost" aria-disabled="true" disabled>Telegram opens soon</button>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <img src="assets/img/logo-256.png" alt="Chart Rizz logo: three gold candles forming the letters CR, with a green spark">
+    <div>
+      <h2>Built by a quant trader</h2>
+      <p>Chart Rizz is run by Shubh, a quantitative trader who focuses on gold and has traded Nifty, Bank Nifty and Indian stocks. The idea is simple: the maths that works for professional desks should be open, explained in plain language, and usable by any trader in India.</p>
+      <p class="muted">Charts. Data. Discipline.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p><span class="reg">Chart Rizz</span> · chartrizz.in · © <span id="year"></span></p>
+      <p>Registered name and SEBI registration number: to be added before launch.</p>
+      <p>Lessons and tools are for education. Research calls, where offered, come only from the registered entity named above. Trading involves risk of loss.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="lab/monte-carlo.html">Monte Carlo simulator</a>
+      <a href="legal/disclaimer.html">Disclaimer</a>
+      <a href="https://www.youtube.com/@chart_rizz_in">YouTube</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/js/models.js?v=2"></script>
+<script src="assets/js/mc.js?v=2"></script>
+<script src="assets/js/fan.js?v=2"></script>
+<script src="assets/js/site.js?v=2"></script>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+
+  // library index: every model links to its tool, or to its coming-soon page
+  let n = 0;
+  $("lib").innerHTML = CR_MODELS.map((g) => {
+    const start = n + 1; n += g.items.length;
+    return `<div><h3>${g.group}</h3><ol start="${start}">${g.items.map(([slug, name, , live]) => live
+      ? `<li><a href="models/${slug}.html">${name}</a><span class="tag">Live</span></li>`
+      : `<li><a href="models/${slug}.html">${name}</a></li>`).join("")}</ol></div>`;
+  }).join("");
+  $("libcount").textContent = n;
+
+  // hero simulator
+  let first = true, timer = null, last = null;
+  function run() {
+    const w = +$("hw").value, r = +$("hr").value, k = +$("hk").value;
+    $("hwo").textContent = w + "%"; $("hro").textContent = "1 : " + r.toFixed(1); $("hko").textContent = k + "%";
+    const res = CRMC.simulate({ capital: 100000, riskPct: k, winRate: w / 100, winR: r, lossR: 1, trades: 200, runs: 600, ruinPct: 50, rSd: 0.3, seed: 11, points: 120, samples: 28 });
+    last = res;
+    CRFan.fan($("hfan"), res, { animate: first });
+    first = false;
+    const pp = res.probProfit;
+    $("m1").textContent = CRMC.pct(pp); $("m1").className = pp >= 0.5 ? "good" : "bad";
+    $("m2").textContent = CRMC.pct(res.drawdown.p50);
+    $("m3").textContent = CRMC.pct(res.riskOfRuin); $("m3").className = res.riskOfRuin > 0.05 ? "bad" : "";
+  }
+  ["hw", "hr", "hk"].forEach((id) => $(id).addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(run, 30); }));
+  const ro = new ResizeObserver(() => last && CRFan.fan($("hfan"), last));
+  ro.observe($("hfan"));
+  run();
+}
+</script>
+</body>
+</html>

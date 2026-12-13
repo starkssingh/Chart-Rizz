@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monte Carlo strategy simulator | Chart Rizz</title>
+<meta name="claude:search" content="A free Monte Carlo trading strategy simulator. Enter win rate, reward to risk, risk per trade and capital to see thousands of possible equity curves as a gold fan chart, with drawdown, risk of ruin, losing streaks and Kelly sizing. Dark black and gold trading-terminal look, built for Indian traders with rupee figures.">
+<meta name="description" content="Free Monte Carlo simulator for traders: see the range of equity curves, drawdowns, losing streaks and risk of ruin your strategy can produce. Rupee figures, MCX and Nifty examples.">
+<link rel="icon" href="../assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=2">
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:960px){.sim{grid-template-columns:minmax(0,1fr)}}
+.form{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}
+.form .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.form hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.check{display:flex;align-items:center;gap:10px;color:var(--ink);font-size:15px;min-height:44px}
+.check input{width:20px;height:20px;accent-color:var(--gold)}
+.hint{font-size:13px;color:var(--muted);margin:2px 0 0}
+.chart{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}
+.chart svg{width:100%}
+#fan{height:clamp(280px,40vw,440px)}
+#hist{height:200px}
+.finding{font:700 clamp(22px,2.6vw,30px)/1.2 var(--display);font-stretch:112%;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 10px;font-size:15px}
+.read{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:8px}
+@media(max-width:760px){.read{grid-template-columns:minmax(0,1fr)}}
+.read h3{color:var(--gold-hi)}
+.read p{color:var(--muted);font-size:15.5px}
+details{margin-top:24px;border-top:1px solid var(--line);padding-top:16px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--gold);color:var(--bg);font-weight:600;padding:10px 18px;border-radius:10px;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.show{opacity:1}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/img/logo-256.png" alt="">Chart Rizz</a>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="../index.html#learn">Academy</a>
+      <a href="../models/index.html">Library</a>
+      <a href="monte-carlo.html" aria-current="page">Lab</a>
+      <a href="../index.html#live">Live</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section style="padding-top:44px">
+  <div class="wrap">
+    <h1>Monte Carlo strategy simulator</h1>
+    <p class="lead">Enter your strategy's numbers. The simulator replays it thousands of times with the wins and losses falling in a different random order each time, so you see the range of results you could live through, not just the average.</p>
+
+    <div class="sim">
+      <form class="form" id="f" autocomplete="off">
+        <label for="preset">Start from an example
+          <select id="preset">
+            <option value="">Your own numbers</option>
+            <option value="scalp">Gold scalper: 62% wins, small targets</option>
+            <option value="trend">Trend follower: 35% wins, big targets</option>
+            <option value="flip">No edge: 50% wins at 1:1</option>
+            <option value="over">Same edge, risking too much</option>
+          </select>
+        </label>
+        <p class="hint">Examples show how the maths behaves. They are not recommended settings.</p>
+        <hr>
+        <label for="capital">Starting capital (₹)
+          <input type="number" id="capital" min="1000" step="1000" value="100000" inputmode="numeric">
+        </label>
+        <div class="two">
+          <label for="winRate">Win rate (%)<input type="number" id="winRate" min="1" max="99" step="1" value="40"></label>
+          <label for="riskPct">Risk per trade (%)<input type="number" id="riskPct" min="0.1" max="50" step="0.1" value="1"></label>
+        </div>
+        <div class="two">
+          <label for="winR">Average win (R)<input type="number" id="winR" min="0.1" max="20" step="0.1" value="1.6"></label>
+          <label for="lossR">Average loss (R)<input type="number" id="lossR" min="0.1" max="5" step="0.1" value="1"></label>
+        </div>
+        <p class="hint">R is the amount you risk on one trade. A win of 1.8R on ₹1,000 risked is ₹1,800.</p>
+        <div class="two">
+          <label for="trades">Trades per run<input type="number" id="trades" min="10" max="2000" step="10" value="300"></label>
+          <label for="runs">Number of runs
+            <select id="runs"><option>500</option><option selected>2000</option><option>5000</option></select>
+          </label>
+        </div>
+        <div class="two">
+          <label for="ruinPct">Ruin is a fall from peak of (%)<input type="number" id="ruinPct" min="5" max="95" step="5" value="50"></label>
+          <label for="rSd">Result spread (R)<input type="number" id="rSd" min="0" max="2" step="0.1" value="0.3"></label>
+        </div>
+        <p class="hint">Result spread adds realistic variation, so not every win is exactly the average win.</p>
+        <label class="check"><input type="checkbox" id="log"> Log scale (better for long runs)</label>
+        <div class="row">
+          <button type="button" class="btn" id="again">Run again with new luck</button>
+          <button type="button" class="btn ghost" id="copy">Copy summary</button>
+        </div>
+      </form>
+
+      <div>
+        <div class="chart">
+          <p class="finding" id="finding">Running the simulation…</p>
+          <p class="sub" id="subline"></p>
+          <svg id="fan" role="img" aria-label="Fan chart of simulated equity curves"></svg>
+        </div>
+        <div class="kpis" id="kpis"></div>
+        <div class="chart" style="margin-top:14px">
+          <h3>How deep the drawdowns go</h3>
+          <p class="sub" id="histsub">Share of runs by their worst peak-to-trough drop.</p>
+          <svg id="hist" role="img" aria-label="Histogram of maximum drawdowns"></svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How to read the results</h2>
+    <div class="read">
+      <div><h3>The fan, not the line</h3><p>The bright line is the median run: half end above it, half below. The darker band holds the middle half of all runs and the wide band holds 90%. Your real account will follow one path inside that fan, and you don't get to choose which.</p></div>
+      <div><h3>Fund for the bad case</h3><p>A single backtest shows one drawdown. Here, the 95th-percentile drawdown is the drop that 1 run in 20 suffers. Size your capital and your nerves for that number, not for the median.</p></div>
+      <div><h3>Edge is not enough</h3><p>Pick "Same edge, risking too much" in the examples. The strategy is identical, but risking 8% a trade turns a winning system into a likely blow-up. Position size decides survival.</p></div>
+    </div>
+    <details>
+      <summary>Method and limits</summary>
+      <p>Each run takes the number of trades you set. Every trade wins with your win rate, pays your average win or loss in R, plus random spread if you set one, and risks a fixed percentage of the current balance, so gains and losses compound. A run that falls from its highest balance by your ruin level counts as ruined and stops trading, the way a trader would stop or a prop firm would close the account. Percentile bands are taken across all runs at each point. The Kelly figure is the textbook fraction for a fixed win rate and payoff; most professionals risk a quarter to a half of it.</p>
+      <p>Limits: trades are treated as independent, so streaky markets, changing regimes, slippage, costs and taxes are not modelled. A simulation cannot fix a weak backtest. Results describe the maths of your inputs, not a forecast of any market.</p>
+    </details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <p><span class="reg">Chart Rizz</span> · chartrizz.in</p>
+      <p>Registered name and SEBI registration number: to be added before launch.</p>
+      <p>Tools and lessons on this site are for education. Simulations describe the maths of the numbers you enter and are not forecasts or recommendations. Trading involves risk of loss.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="monte-carlo.html">Monte Carlo simulator</a>
+      <a href="../legal/disclaimer.html">Disclaimer</a>
+      <a href="https://www.youtube.com/@chart_rizz_in">YouTube</a>
+    </nav>
+  </div>
+</footer>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="../assets/js/mc.js?v=2"></script>
+<script src="../assets/js/fan.js?v=2"></script>
+<script src="../assets/js/site.js?v=2"></script>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const ids = ["capital","winRate","riskPct","winR","lossR","trades","runs","ruinPct","rSd"];
+  const presets = {
+    scalp: {winRate:62, winR:0.8, lossR:1, riskPct:0.5, trades:600, rSd:0.2},
+    trend: {winRate:35, winR:3, lossR:1, riskPct:1, trades:200, rSd:0.8},
+    flip:  {winRate:50, winR:1, lossR:1, riskPct:1, trades:300, rSd:0},
+    over:  {winRate:45, winR:1.8, lossR:1, riskPct:8, trades:300, rSd:0.3}
+  };
+  const KEY = "cr-mc-inputs";
+  let seed = 7, last = null, timer = null;
+
+  try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) ids.forEach((k) => { if (s[k] != null) $(k).value = s[k]; }); if (s && s.log) $("log").checked = true; } catch (e) {}
+
+  const read = () => {
+    const v = {}; ids.forEach((k) => (v[k] = parseFloat($(k).value)));
+    const clamp = (x, a, b, d) => (isFinite(x) ? Math.min(b, Math.max(a, x)) : d);
+    return {
+      capital: clamp(v.capital, 1000, 1e10, 100000), winRate: clamp(v.winRate, 1, 99, 40) / 100,
+      riskPct: clamp(v.riskPct, 0.1, 50, 1), winR: clamp(v.winR, 0.1, 20, 1.6), lossR: clamp(v.lossR, 0.1, 5, 1),
+      trades: clamp(Math.round(v.trades), 10, 2000, 300), runs: clamp(v.runs, 100, 5000, 2000),
+      ruinPct: clamp(v.ruinPct, 5, 95, 50), rSd: clamp(v.rSd, 0, 2, 0.3), seed, points: 180, samples: 40
+    };
+  };
+
+  function kpi(label, value, note, cls) {
+    return `<div class="kpi"><span>${label}</span><b class="${cls || ""}">${value}</b>${note ? `<small>${note}</small>` : ""}</div>`;
+  }
+
+  function render(animate) {
+    const p = read();
+    const res = CRMC.simulate(p);
+    last = { p, res };
+    const { inr, pct } = CRMC;
+    const pp = res.probProfit, ror = res.riskOfRuin;
+    $("finding").textContent = ror >= 0.2
+      ? `${pct(ror)} of runs hit ruin. The position size is too big for this edge.`
+      : res.expectancyR <= 0
+      ? `No edge: ${pct(pp)} of runs end in profit, and that is luck.`
+      : `${pct(pp)} of runs end in profit after ${p.trades} trades.`;
+    $("subline").textContent = `${p.runs.toLocaleString("en-IN")} runs from ${inr(p.capital)}, risking ${p.riskPct}% a trade. Dashed line: starting capital.`;
+    CRFan.fan($("fan"), res, { log: $("log").checked, animate });
+    $("kpis").innerHTML = [
+      kpi("Median ending balance", inr(res.final.p50, true), `bad case (5th pct) ${inr(res.final.p5, true)}`),
+      kpi("Chance of ending in profit", pct(pp), null, pp >= 0.5 ? "good" : "bad"),
+      kpi("Typical worst drawdown", pct(res.drawdown.p50), `1 run in 20 drops ${pct(res.drawdown.p95)}`, "bad"),
+      kpi("Risk of ruin", pct(ror, ror > 0 && ror < 0.01 ? 1 : 0), `ruin = ${p.ruinPct}% fall from peak`, ror > 0.05 ? "bad" : ""),
+      kpi("Longest losing streak", `${res.streak.p50} trades`, `1 run in 20: ${res.streak.p95} or more`),
+      kpi("Edge per trade", `${res.expectancyR >= 0 ? "+" : ""}${res.expectancyR.toFixed(2)}R`, `Kelly risk ${res.kellyPct.toFixed(1)}%, you risk ${p.riskPct}%`, res.expectancyR > 0 ? "good" : "bad")
+    ].join("");
+    CRFan.histogram($("hist"), Array.from(res.mdd), { mark: p.ruinPct / 100 });
+    $("histsub").textContent = `Share of runs by their worst peak-to-trough drop. Red bars are drops at or past your ${p.ruinPct}% ruin level.`;
+    try { const s = {}; ids.forEach((k) => (s[k] = $(k).value)); s.log = $("log").checked; localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {}
+  }
+
+  const schedule = () => { clearTimeout(timer); timer = setTimeout(() => render(false), 160); };
+  ids.forEach((k) => $(k).addEventListener("input", () => { $("preset").value = ""; schedule(); }));
+  $("log").addEventListener("change", () => render(false));
+  $("preset").addEventListener("change", (e) => {
+    const pr = presets[e.target.value]; if (!pr) return;
+    Object.entries(pr).forEach(([k, v]) => ($(k).value = v));
+    render(true);
+  });
+  $("again").addEventListener("click", () => { seed = (Math.random() * 1e9) | 0; render(true); });
+  $("copy").addEventListener("click", async () => {
+    if (!last) return;
+    const { p, res } = last, { inr, pct } = CRMC;
+    const text = `Chart Rizz Monte Carlo (${p.runs} runs × ${p.trades} trades)\n` +
+      `Win rate ${Math.round(p.winRate * 100)}%, win ${p.winR}R / loss ${p.lossR}R, risk ${p.riskPct}% per trade, start ${inr(p.capital)}\n` +
+      `In profit: ${pct(res.probProfit)} · Median end: ${inr(res.final.p50)} · Bad case: ${inr(res.final.p5)}\n` +
+      `Median max drawdown: ${pct(res.drawdown.p50)} · 1-in-20: ${pct(res.drawdown.p95)} · Risk of ruin: ${pct(res.riskOfRuin, 1)}\n` +
+      `Try your numbers: chartrizz.in/lab/monte-carlo.html`;
+    const t = $("toast");
+    try { await navigator.clipboard.writeText(text); t.textContent = "Summary copied"; }
+    catch (e) { t.textContent = "Copy is blocked here. Select the figures and copy them."; }
+    t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2200);
+  });
+  const ro = new ResizeObserver(() => { if (last) { CRFan.fan($("fan"), last.res, { log: $("log").checked }); CRFan.histogram($("hist"), Array.from(last.res.mdd), { mark: last.p.ruinPct / 100 }); } });
+  ro.observe($("fan"));
+  document.fonts && document.fonts.ready.then(() => last && CRFan.fan($("fan"), last.res, { log: $("log").checked }));
+  render(true);
+}
+</script>
+</body>
+</html>

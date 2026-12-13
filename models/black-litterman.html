@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black-Litterman: principles, maths and uses | Chart Rizz</title>
+<meta name="claude:search" content="Black-Litterman blends the market&#x27;s implied expected returns with your own views, such as &#x27;gold will return 10% this year&#x27;, to produce stable, sensible portfolio weights.">
+<meta name="description" content="Black-Litterman blends the market&#x27;s implied expected returns with your own views, such as &#x27;gold will return 10% this year&#x27;, to produce stable, sensible portfolio weights.">
+<link rel="canonical" href="https://chartrizz.in/models/black-litterman.html">
+<meta property="og:title" content="Black-Litterman: principles, maths and uses | Chart Rizz">
+<meta property="og:description" content="Black-Litterman blends the market&#x27;s implied expected returns with your own views, such as &#x27;gold will return 10% this year&#x27;, to produce stable, sensible portfolio weights.">
+<meta property="og:image" content="https://chartrizz.in/assets/img/logo-256.png">
+<link rel="icon" href="../assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true}],throwOnError:false})"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/img/logo-256.png" alt="">Chart Rizz</a>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="../index.html#learn">Academy</a>
+      <a href="index.html" aria-current="page">Library</a>
+      <a href="../lab/monte-carlo.html">Lab</a>
+      <a href="../index.html#live">Live</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap docwrap">
+<aside class="docnav" aria-label="All models"><details><summary>All 38 models</summary>
+<p>Foundations</p><ul>
+<li><a href="returns.html">Returns and log returns</a></li>
+<li><a href="stationarity.html">Stationarity tests (ADF, KPSS)</a></li>
+<li><a href="acf-pacf.html">ACF and PACF</a></li>
+<li><a href="decomposition.html">Decomposition (STL)</a></li>
+<li><a href="moving-averages.html">Moving averages and EMA</a></li>
+<li><a href="holt-winters.html">Exponential smoothing (Holt-Winters)</a></li>
+</ul>
+<p>Forecasting models</p><ul>
+<li><a href="arma.html">AR, MA and ARMA</a></li>
+<li><a href="arima.html">ARIMA and SARIMA</a></li>
+<li><a href="var.html">VAR for several assets</a></li>
+<li><a href="cointegration.html">Cointegration and pairs trading</a></li>
+<li><a href="kalman.html">Kalman filter</a></li>
+<li><a href="granger.html">Granger causality</a></li>
+</ul>
+<p>Volatility</p><ul>
+<li><a href="realised-vol.html">Realised volatility and the volatility cone</a></li>
+<li><a href="ewma.html">EWMA (RiskMetrics)</a></li>
+<li><a href="garch.html">GARCH, EGARCH and GJR</a></li>
+<li><a href="range-vol.html">Range estimators (Parkinson, Garman-Klass)</a></li>
+</ul>
+<p>Regimes and structure</p><ul>
+<li><a href="hmm.html">Hidden Markov Models</a></li>
+<li><a href="markov-switching.html">Markov-switching regression</a></li>
+<li><a href="change-point.html">Change-point detection</a></li>
+<li><a href="hurst.html">Hurst exponent</a></li>
+<li><a href="spectral.html">Spectral analysis and wavelets</a></li>
+</ul>
+<p>Simulation and risk</p><ul>
+<li><a href="gbm.html">Monte Carlo with GBM</a></li>
+<li><a href="trade-monte-carlo.html">Trade Monte Carlo and bootstrap</a></li>
+<li><a href="jump-diffusion.html">Jump diffusion</a></li>
+<li><a href="ornstein-uhlenbeck.html">Ornstein-Uhlenbeck mean reversion</a></li>
+<li><a href="var-cvar.html">VaR and CVaR</a></li>
+<li><a href="copulas.html">Copulas</a></li>
+</ul>
+<p>Machine learning</p><ul>
+<li><a href="rolling-beta.html">Rolling regression and beta</a></li>
+<li><a href="tree-models.html">Tree models with walk-forward testing</a></li>
+<li><a href="deep-learning.html">LSTM and Transformers, honestly</a></li>
+<li><a href="overfitting.html">Overfitting and the deflated Sharpe ratio</a></li>
+</ul>
+<p>Portfolio analysis</p><ul>
+<li><a href="mean-variance.html">Mean-variance optimisation</a></li>
+<li><a href="efficient-frontier.html">Efficient frontier</a></li>
+<li><a href="risk-parity.html">Minimum variance and risk parity</a></li>
+<li><a href="black-litterman.html" aria-current="page">Black-Litterman</a></li>
+<li><a href="correlation-clustering.html">Correlation and hierarchical clustering</a></li>
+<li><a href="performance.html">Rolling Sharpe and drawdown analytics</a></li>
+<li><a href="factor-exposure.html">Factor exposure (CAPM, Fama-French)</a></li>
+</ul>
+</details></aside>
+<article class="doc">
+  <p class="crumb"><a href="index.html">Model library</a> / Portfolio analysis / model 35 of 38</p>
+  <h1>Black-Litterman</h1>
+  <p class="lead">Black-Litterman blends the market&#x27;s implied expected returns with your own views, such as &#x27;gold will return 10% this year&#x27;, to produce stable, sensible portfolio weights.</p>
+  <div class="row">
+    <a class="btn" href="coming-soon.html#black-litterman">Test this model</a>
+    <a class="btn ghost" href="#code">See the Python sketch</a>
+  </div>
+  <h2 id="idea">The idea</h2>
+  <p>Plain mean-variance optimisation with your own return guesses often gives extreme weights. Black-Litterman starts instead from the returns implied by market weights, which by construction give a sensible portfolio.</p><p>You then add views, absolute or relative, each with a confidence level. The model combines the prior and the views, weighting each by its certainty.</p><p>With no views you get the market portfolio back. Strong, confident views tilt the weights towards them without blowing up the rest of the allocation.</p>
+  <h2 id="maths">The maths</h2>
+  <figure class="eq"><figcaption>Implied equilibrium returns</figcaption><div>\[\Pi = \delta\, \Sigma\, w_{\text{mkt}}\]</div></figure><figure class="eq"><figcaption>Views</figcaption><div>\[P\mu = Q + \varepsilon,\qquad \varepsilon \sim \mathcal N(0, \Omega)\]</div></figure><figure class="eq"><figcaption>Posterior expected returns</figcaption><div>\[\mu_{BL} = \big[(\tau\Sigma)^{-1} + P^\top\Omega^{-1}P\big]^{-1}\big[(\tau\Sigma)^{-1}\Pi + P^\top\Omega^{-1}Q\big]\]</div></figure>
+  <h2 id="reading">How to read the results</h2>
+  <ul><li>Compare posterior returns with the prior: the gap shows how far your views moved things.</li><li>Weights should tilt towards your views but stay diversified.</li><li>If small view changes swing the weights, lower your stated confidence.</li></ul>
+  <h2 id="uses">Where traders use it</h2>
+  <ul><li>Turning a market view, or a quant model&#x27;s signal, into portfolio weights.</li><li>Multi-asset allocation across equity, gold and debt.</li><li>Disciplined, documented tactical tilts.</li></ul>
+  <h2 id="pitfalls">Watch out for</h2>
+  <ul><li>τ and the view uncertainties Ω are subjective and drive the result.</li><li>Market-cap weights for a multi-asset Indian portfolio are hard to define.</li><li>Overconfident views reintroduce the extreme weights it was meant to avoid.</li></ul>
+  <h2 id="code">Python sketch</h2>
+  <p class="small muted">In the sketches, <code>px</code> is a pandas Series of daily closing prices, <code>logret = np.log(px).diff().dropna()</code> its daily log returns, <code>prices</code> and <code>rets</code> are DataFrames with one column per asset, and <code>ohlc</code> has open, high, low and close columns. Imports: <code>import numpy as np, pandas as pd</code>.</p>
+  <div class="code"><button type="button" class="copy">Copy</button><pre><code>from pypfopt import black_litterman, risk_models, BlackLittermanModel, EfficientFrontier
+
+S = risk_models.CovarianceShrinkage(prices).ledoit_wolf()
+delta = 2.5                                              # market risk aversion
+# mkt_caps: dict of each asset&#x27;s market value, e.g. {&quot;gold&quot;: ..., &quot;nifty&quot;: ...}
+pi = black_litterman.market_implied_prior_returns(mkt_caps, delta, S)
+views = {&quot;gold&quot;: 0.10}                                   # absolute view: gold +10% a year
+bl = BlackLittermanModel(S, pi=pi, absolute_views=views)
+weights = EfficientFrontier(bl.bl_returns(), bl.bl_cov()).max_sharpe()
+print(weights)</code></pre></div>
+  
+  <div class="testbox">
+    <div><h3>Try Black-Litterman on real data</h3><p class="muted">The online tool for this model is on its way. New accounts will get 3 free analyses.</p></div>
+    <a class="btn" href="coming-soon.html#black-litterman">Test this model</a>
+  </div>
+  <h2>Related models</h2>
+  <div class="rels"><a class="rel" href="mean-variance.html"><b>Mean-variance optimisation</b><span>Find the mix of assets with the best return for the risk you accept.</span></a><a class="rel" href="efficient-frontier.html"><b>Efficient frontier</b><span>See every best-possible portfolio on one curve, and where yours sits.</span></a><a class="rel" href="factor-exposure.html"><b>Factor exposure (CAPM, Fama-French)</b><span>Measure how much of your return comes from market, size and value.</span></a></div>
+  <nav class="pn" aria-label="Previous and next model"><a href="risk-parity.html"><span>Previous</span>Minimum variance and risk parity</a><a class="next" href="correlation-clustering.html"><span>Next</span>Correlation and hierarchical clustering</a></nav>
+</article>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <p><span class="reg">Chart Rizz</span> · chartrizz.in · © <span id="year"></span></p>
+      <p>Registered name and SEBI registration number: to be added before launch.</p>
+      <p>Model documentation is for education. It is not investment advice or a recommendation to trade any instrument.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="index.html">Model library</a>
+      <a href="../lab/monte-carlo.html">Monte Carlo simulator</a>
+      <a href="../legal/disclaimer.html">Disclaimer</a>
+      <a href="https://www.youtube.com/@chart_rizz_in">YouTube</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/js/site.js?v=2"></script>
+</body>
+</html>

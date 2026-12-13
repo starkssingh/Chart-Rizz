@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coming soon | Chart Rizz</title>
+<meta name="claude:search" content="A coming-soon page for one Chart Rizz analysis model, such as GARCH, Hidden Markov Models or mean-variance optimisation. It names the model, says what the tool will do, explains the three free analyses and paid plans, and lists other models in the same group, in gold and light text on matte black.">
+<meta name="description" content="This Chart Rizz analysis tool is on its way. New accounts get three free analyses; paid plans unlock more.">
+<link rel="icon" href="../assets/img/favicon-64.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=2">
+<style>
+.soon{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:start}
+@media(max-width:860px){.soon{grid-template-columns:minmax(0,1fr)}}
+.grp{color:var(--gold-hi);font-weight:600;margin:0 0 8px}
+.steps{list-style:none;padding:0;margin:22px 0 0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.steps li{background:var(--panel);padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:baseline}
+.steps b{font:700 22px var(--display);color:var(--gold)}
+.side h3{margin-bottom:12px}
+.side ul{list-style:none;padding:0;margin:0}
+.side li{border-bottom:1px solid var(--line)}
+.side a{display:flex;justify-content:space-between;gap:12px;padding:11px 0;text-decoration:none;color:var(--ink)}
+.side a:hover{color:var(--gold-hi)}
+.side a[aria-current]{color:var(--gold-hi);font-weight:600}
+.side small{color:var(--muted)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/img/logo-256.png" alt="">Chart Rizz</a>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="../index.html#learn">Academy</a>
+      <a href="index.html" aria-current="page">Library</a>
+      <a href="../lab/monte-carlo.html">Lab</a>
+      <a href="../index.html#live">Live</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section style="padding-top:44px">
+  <div class="wrap soon">
+    <div>
+      <p class="grp" id="grp">Time Series Library</p>
+      <h1 id="name">The online tool is coming soon</h1>
+      <p class="lead" id="desc">You'll be able to run this model on real data, right here, without installing anything.</p>
+      <ol class="steps">
+        <li><b>1</b><div><strong>The lesson: ready</strong><br><span class="muted">The idea, the maths, how to read the results and a Python sketch. <a id="doclink" href="index.html">Read it now</a>.</span></div></li>
+        <li><b>2</b><div><strong>The notebook: coming</strong><br><span class="muted">A full Python notebook in our public GitHub repo, free to use.</span></div></li>
+        <li><b>3</b><div><strong>The online tool: coming</strong><br><span class="muted">Run it on gold, Nifty or your own data. New accounts get 3 free analyses; paid plans unlock more.</span></div></li>
+      </ol>
+      <div class="row" style="margin-top:28px">
+        <a class="btn" id="docbtn" href="index.html">Read how it works</a>
+        <a class="btn ghost" href="https://www.youtube.com/@chart_rizz_in">Get notified on YouTube</a>
+      </div>
+    </div>
+    <aside class="side">
+      <h3 id="sidehead">More in this group</h3>
+      <ul id="others"></ul>
+      <p style="margin-top:18px"><a href="index.html">See all models</a></p>
+    </aside>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <p><span class="reg">Chart Rizz</span> · chartrizz.in · © <span id="year"></span></p>
+      <p>Registered name and SEBI registration number: to be added before launch.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="../legal/disclaimer.html">Disclaimer</a>
+      <a href="https://www.youtube.com/@chart_rizz_in">YouTube</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/js/models.js?v=2"></script>
+<script src="../assets/js/site.js?v=2"></script>
+<script>
+{
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  function show() {
+    const slug = location.hash.slice(1);
+    let found = null, group = null;
+    for (const g of CR_MODELS) for (const it of g.items) if (it[0] === slug) { found = it; group = g; }
+    if (!group) group = CR_MODELS[0];
+    if (found) {
+      $("grp").textContent = group.group === "Portfolio analysis" ? "Portfolio analysis" : "Time Series Library · " + group.group;
+      $("name").textContent = found[1] + ": online tool coming soon";
+      $("desc").textContent = found[2];
+      $("doclink").href = $("docbtn").href = found[0] + ".html";
+      document.title = found[1] + " tool | Chart Rizz";
+    }
+    $("sidehead").textContent = "More in " + group.group.toLowerCase();
+    $("others").innerHTML = group.items.map((it) => {
+      const href = it[0] + ".html";
+      return `<li><a href="${esc(href)}"${it[0] === slug ? ' aria-current="page"' : ""}><span>${esc(it[1])}</span><small>${it[3] ? "Live tool" : "Read"}</small></a></li>`;
+    }).join("");
+    window.scrollTo(0, 0);
+  }
+  addEventListener("hashchange", show);
+  show();
+}
+</script>
+</body>
+</html>

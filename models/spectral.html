@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectral analysis and wavelets: principles, maths and uses | Chart Rizz</title>
+<meta name="claude:search" content="Spectral analysis looks for repeating cycles in a series by breaking it into waves of different frequencies. Wavelets do the same but also show when in time each cycle was present.">
+<meta name="description" content="Spectral analysis looks for repeating cycles in a series by breaking it into waves of different frequencies. Wavelets do the same but also show when in time each cycle was present.">
+<link rel="canonical" href="https://chartrizz.in/models/spectral.html">
+<meta property="og:title" content="Spectral analysis and wavelets: principles, maths and uses | Chart Rizz">
+<meta property="og:description" content="Spectral analysis looks for repeating cycles in a series by breaking it into waves of different frequencies. Wavelets do the same but also show when in time each cycle was present.">
+<meta property="og:image" content="https://chartrizz.in/assets/img/logo-256.png">
+<link rel="icon" href="../assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true}],throwOnError:false})"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/img/logo-256.png" alt="">Chart Rizz</a>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="../index.html#learn">Academy</a>
+      <a href="index.html" aria-current="page">Library</a>
+      <a href="../lab/monte-carlo.html">Lab</a>
+      <a href="../index.html#live">Live</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap docwrap">
+<aside class="docnav" aria-label="All models"><details><summary>All 38 models</summary>
+<p>Foundations</p><ul>
+<li><a href="returns.html">Returns and log returns</a></li>
+<li><a href="stationarity.html">Stationarity tests (ADF, KPSS)</a></li>
+<li><a href="acf-pacf.html">ACF and PACF</a></li>
+<li><a href="decomposition.html">Decomposition (STL)</a></li>
+<li><a href="moving-averages.html">Moving averages and EMA</a></li>
+<li><a href="holt-winters.html">Exponential smoothing (Holt-Winters)</a></li>
+</ul>
+<p>Forecasting models</p><ul>
+<li><a href="arma.html">AR, MA and ARMA</a></li>
+<li><a href="arima.html">ARIMA and SARIMA</a></li>
+<li><a href="var.html">VAR for several assets</a></li>
+<li><a href="cointegration.html">Cointegration and pairs trading</a></li>
+<li><a href="kalman.html">Kalman filter</a></li>
+<li><a href="granger.html">Granger causality</a></li>
+</ul>
+<p>Volatility</p><ul>
+<li><a href="realised-vol.html">Realised volatility and the volatility cone</a></li>
+<li><a href="ewma.html">EWMA (RiskMetrics)</a></li>
+<li><a href="garch.html">GARCH, EGARCH and GJR</a></li>
+<li><a href="range-vol.html">Range estimators (Parkinson, Garman-Klass)</a></li>
+</ul>
+<p>Regimes and structure</p><ul>
+<li><a href="hmm.html">Hidden Markov Models</a></li>
+<li><a href="markov-switching.html">Markov-switching regression</a></li>
+<li><a href="change-point.html">Change-point detection</a></li>
+<li><a href="hurst.html">Hurst exponent</a></li>
+<li><a href="spectral.html" aria-current="page">Spectral analysis and wavelets</a></li>
+</ul>
+<p>Simulation and risk</p><ul>
+<li><a href="gbm.html">Monte Carlo with GBM</a></li>
+<li><a href="trade-monte-carlo.html">Trade Monte Carlo and bootstrap</a></li>
+<li><a href="jump-diffusion.html">Jump diffusion</a></li>
+<li><a href="ornstein-uhlenbeck.html">Ornstein-Uhlenbeck mean reversion</a></li>
+<li><a href="var-cvar.html">VaR and CVaR</a></li>
+<li><a href="copulas.html">Copulas</a></li>
+</ul>
+<p>Machine learning</p><ul>
+<li><a href="rolling-beta.html">Rolling regression and beta</a></li>
+<li><a href="tree-models.html">Tree models with walk-forward testing</a></li>
+<li><a href="deep-learning.html">LSTM and Transformers, honestly</a></li>
+<li><a href="overfitting.html">Overfitting and the deflated Sharpe ratio</a></li>
+</ul>
+<p>Portfolio analysis</p><ul>
+<li><a href="mean-variance.html">Mean-variance optimisation</a></li>
+<li><a href="efficient-frontier.html">Efficient frontier</a></li>
+<li><a href="risk-parity.html">Minimum variance and risk parity</a></li>
+<li><a href="black-litterman.html">Black-Litterman</a></li>
+<li><a href="correlation-clustering.html">Correlation and hierarchical clustering</a></li>
+<li><a href="performance.html">Rolling Sharpe and drawdown analytics</a></li>
+<li><a href="factor-exposure.html">Factor exposure (CAPM, Fama-French)</a></li>
+</ul>
+</details></aside>
+<article class="doc">
+  <p class="crumb"><a href="index.html">Model library</a> / Time series · Regimes and structure / model 21 of 38</p>
+  <h1>Spectral analysis and wavelets</h1>
+  <p class="lead">Spectral analysis looks for repeating cycles in a series by breaking it into waves of different frequencies. Wavelets do the same but also show when in time each cycle was present.</p>
+  <div class="row">
+    <a class="btn" href="coming-soon.html#spectral">Test this model</a>
+    <a class="btn ghost" href="#code">See the Python sketch</a>
+  </div>
+  <h2 id="idea">The idea</h2>
+  <p>The periodogram measures how much of a series&#x27; variation comes from each frequency. A genuine cycle shows up as a peak well above the background.</p><p>Price levels produce a misleading picture dominated by low frequencies, so analyse returns. Most claimed price cycles don&#x27;t survive a proper significance test.</p><p>Wavelets split a series into components at different time scales, such as daily noise and multi-week swings, while keeping track of time. That makes them useful for markets whose cycles come and go.</p>
+  <h2 id="maths">The maths</h2>
+  <figure class="eq"><figcaption>Periodogram at frequency f</figcaption><div>\[I(f) = \frac{1}{n}\left|\sum_{t=1}^{n} x_t\, e^{-2\pi i f t}\right|^2\]</div></figure><figure class="eq"><figcaption>Period of a peak</figcaption><div>\[\text{period} = \frac{1}{f}\]</div></figure>
+  <h2 id="reading">How to read the results</h2>
+  <ul><li>Compare peaks against what random noise would produce before calling them cycles.</li><li>Strong intraday cycles in volume and volatility are real and stable; cycles in daily returns rarely are.</li><li>In wavelet plots, look for patterns that persist across time, not one-off bursts.</li></ul>
+  <h2 id="uses">Where traders use it</h2>
+  <ul><li>Measuring intraday seasonality in volume and volatility.</li><li>Testing claimed market cycles before trading them.</li><li>Multi-scale analysis, such as how gold and the dollar relate over days versus months.</li></ul>
+  <h2 id="pitfalls">Watch out for</h2>
+  <ul><li>Spurious peaks are common; always test significance.</li><li>Edge effects distort wavelet estimates near the start and end of the data.</li><li>Wavelet denoising that uses the whole series leaks future data into past values.</li></ul>
+  <h2 id="code">Python sketch</h2>
+  <p class="small muted">In the sketches, <code>px</code> is a pandas Series of daily closing prices, <code>logret = np.log(px).diff().dropna()</code> its daily log returns, <code>prices</code> and <code>rets</code> are DataFrames with one column per asset, and <code>ohlc</code> has open, high, low and close columns. Imports: <code>import numpy as np, pandas as pd</code>.</p>
+  <div class="code"><button type="button" class="copy">Copy</button><pre><code>from scipy.signal import periodogram
+import pywt
+
+f, power = periodogram(logret.values, detrend=&quot;constant&quot;)
+top = np.argsort(power[1:])[-3:] + 1
+print(&quot;strongest cycles, in days:&quot;, (1 / f[top]).round(1))
+coeffs = pywt.wavedec(logret.values, &quot;db4&quot;, level=4)   # components by time scale</code></pre></div>
+  
+  <div class="testbox">
+    <div><h3>Try Spectral analysis and wavelets on real data</h3><p class="muted">The online tool for this model is on its way. New accounts will get 3 free analyses.</p></div>
+    <a class="btn" href="coming-soon.html#spectral">Test this model</a>
+  </div>
+  <h2>Related models</h2>
+  <div class="rels"><a class="rel" href="decomposition.html"><b>Decomposition (STL)</b><span>Split a series into trend, seasonality and noise.</span></a><a class="rel" href="hurst.html"><b>Hurst exponent</b><span>Measure whether a market tends to trend or to snap back.</span></a><a class="rel" href="acf-pacf.html"><b>ACF and PACF</b><span>Measure how much today&#x27;s move depends on past moves, lag by lag.</span></a></div>
+  <nav class="pn" aria-label="Previous and next model"><a href="hurst.html"><span>Previous</span>Hurst exponent</a><a class="next" href="gbm.html"><span>Next</span>Monte Carlo with GBM</a></nav>
+</article>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <p><span class="reg">Chart Rizz</span> · chartrizz.in · © <span id="year"></span></p>
+      <p>Registered name and SEBI registration number: to be added before launch.</p>
+      <p>Model documentation is for education. It is not investment advice or a recommendation to trade any instrument.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="index.html">Model library</a>
+      <a href="../lab/monte-carlo.html">Monte Carlo simulator</a>
+      <a href="../legal/disclaimer.html">Disclaimer</a>
+      <a href="https://www.youtube.com/@chart_rizz_in">YouTube</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/js/site.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copulas: principles, maths and uses | Chart Rizz</title>
+<meta name="claude:search" content="Copulas model how assets move together, especially in the tails, separately from how each one moves on its own. They answer questions like: when Nifty crashes, does gold fall too?">
+<meta name="description" content="Copulas model how assets move together, especially in the tails, separately from how each one moves on its own. They answer questions like: when Nifty crashes, does gold fall too?">
+<link rel="canonical" href="https://chartrizz.in/models/copulas.html">
+<meta property="og:title" content="Copulas: principles, maths and uses | Chart Rizz">
+<meta property="og:description" content="Copulas model how assets move together, especially in the tails, separately from how each one moves on its own. They answer questions like: when Nifty crashes, does gold fall too?">
+<meta property="og:image" content="https://chartrizz.in/assets/img/logo-256.png">
+<link rel="icon" href="../assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css?v=2">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body,{delimiters:[{left:'\\[',right:'\\]',display:true}],throwOnError:false})"></script>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html"><img src="../assets/img/logo-256.png" alt="">Chart Rizz</a>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="../index.html#learn">Academy</a>
+      <a href="index.html" aria-current="page">Library</a>
+      <a href="../lab/monte-carlo.html">Lab</a>
+      <a href="../index.html#live">Live</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+  </div>
+</header>
+<main>
+<div class="wrap docwrap">
+<aside class="docnav" aria-label="All models"><details><summary>All 38 models</summary>
+<p>Foundations</p><ul>
+<li><a href="returns.html">Returns and log returns</a></li>
+<li><a href="stationarity.html">Stationarity tests (ADF, KPSS)</a></li>
+<li><a href="acf-pacf.html">ACF and PACF</a></li>
+<li><a href="decomposition.html">Decomposition (STL)</a></li>
+<li><a href="moving-averages.html">Moving averages and EMA</a></li>
+<li><a href="holt-winters.html">Exponential smoothing (Holt-Winters)</a></li>
+</ul>
+<p>Forecasting models</p><ul>
+<li><a href="arma.html">AR, MA and ARMA</a></li>
+<li><a href="arima.html">ARIMA and SARIMA</a></li>
+<li><a href="var.html">VAR for several assets</a></li>
+<li><a href="cointegration.html">Cointegration and pairs trading</a></li>
+<li><a href="kalman.html">Kalman filter</a></li>
+<li><a href="granger.html">Granger causality</a></li>
+</ul>
+<p>Volatility</p><ul>
+<li><a href="realised-vol.html">Realised volatility and the volatility cone</a></li>
+<li><a href="ewma.html">EWMA (RiskMetrics)</a></li>
+<li><a href="garch.html">GARCH, EGARCH and GJR</a></li>
+<li><a href="range-vol.html">Range estimators (Parkinson, Garman-Klass)</a></li>
+</ul>
+<p>Regimes and structure</p><ul>
+<li><a href="hmm.html">Hidden Markov Models</a></li>
+<li><a href="markov-switching.html">Markov-switching regression</a></li>
+<li><a href="change-point.html">Change-point detection</a></li>
+<li><a href="hurst.html">Hurst exponent</a></li>
+<li><a href="spectral.html">Spectral analysis and wavelets</a></li>
+</ul>
+<p>Simulation and risk</p><ul>
+<li><a href="gbm.html">Monte Carlo with GBM</a></li>
+<li><a href="trade-monte-carlo.html">Trade Monte Carlo and bootstrap</a></li>
+<li><a href="jump-diffusion.html">Jump diffusion</a></li>
+<li><a href="ornstein-uhlenbeck.html">Ornstein-Uhlenbeck mean reversion</a></li>
+<li><a href="var-cvar.html">VaR and CVaR</a></li>
+<li><a href="copulas.html" aria-current="page">Copulas</a></li>
+</ul>
+<p>Machine learning</p><ul>
+<li><a href="rolling-beta.html">Rolling regression and beta</a></li>
+<li><a href="tree-models.html">Tree models with walk-forward testing</a></li>
+<li><a href="deep-learning.html">LSTM and Transformers, honestly</a></li>
+<li><a href="overfitting.html">Overfitting and the deflated Sharpe ratio</a></li>
+</ul>
+<p>Portfolio analysis</p><ul>
+<li><a href="mean-variance.html">Mean-variance optimisation</a></li>
+<li><a href="efficient-frontier.html">Efficient frontier</a></li>
+<li><a href="risk-parity.html">Minimum variance and risk parity</a></li>
+<li><a href="black-litterman.html">Black-Litterman</a></li>
+<li><a href="correlation-clustering.html">Correlation and hierarchical clustering</a></li>
+<li><a href="performance.html">Rolling Sharpe and drawdown analytics</a></li>
+<li><a href="factor-exposure.html">Factor exposure (CAPM, Fama-French)</a></li>
+</ul>
+</details></aside>
+<article class="doc">
+  <p class="crumb"><a href="index.html">Model library</a> / Time series · Simulation and risk / model 27 of 38</p>
+  <h1>Copulas</h1>
+  <p class="lead">Copulas model how assets move together, especially in the tails, separately from how each one moves on its own. They answer questions like: when Nifty crashes, does gold fall too?</p>
+  <div class="row">
+    <a class="btn" href="coming-soon.html#copulas">Test this model</a>
+    <a class="btn ghost" href="#code">See the Python sketch</a>
+  </div>
+  <h2 id="idea">The idea</h2>
+  <p>Correlation summarises co-movement in a single number, but assets often move together much more in crashes than on normal days. Copulas capture that shape of dependence.</p><p>Sklar&#x27;s theorem says any joint distribution splits into its individual (marginal) distributions and a copula that links them. You can fit each asset&#x27;s own behaviour, then choose the copula separately.</p><p>The Gaussian copula has no extra tail dependence. The Student-t copula has symmetric tail dependence. The Clayton copula has dependence in the lower tail, where joint crashes happen.</p>
+  <h2 id="maths">The maths</h2>
+  <figure class="eq"><figcaption>Sklar&#x27;s theorem</figcaption><div>\[F(x, y) = C\big(F_X(x),\, F_Y(y)\big)\]</div></figure><figure class="eq"><figcaption>Lower-tail dependence</figcaption><div>\[\lambda_L = \lim_{u \to 0} P\big(U \le u \mid V \le u\big)\]</div></figure>
+  <h2 id="reading">How to read the results</h2>
+  <ul><li>Empirical lower-tail dependence at the 5% level near 0.05 means the two assets crash independently.</li><li>Values well above 0.05 mean they tend to have their worst days together, which hurts diversification exactly when it matters.</li><li>Compare copula families by how well they reproduce the joint tails in your data.</li></ul>
+  <h2 id="uses">Where traders use it</h2>
+  <ul><li>Checking whether gold actually diversifies an Indian equity portfolio in crashes.</li><li>Joint stress scenarios for Nifty and Bank Nifty positions.</li><li>Portfolio CVaR that accounts for crash correlation.</li></ul>
+  <h2 id="pitfalls">Watch out for</h2>
+  <ul><li>Tail estimates rest on very few observations.</li><li>Dependence changes over time; a copula fitted to calm years understates crisis risk.</li><li>Choosing the wrong family can understate joint tail risk badly.</li></ul>
+  <h2 id="code">Python sketch</h2>
+  <p class="small muted">In the sketches, <code>px</code> is a pandas Series of daily closing prices, <code>logret = np.log(px).diff().dropna()</code> its daily log returns, <code>prices</code> and <code>rets</code> are DataFrames with one column per asset, and <code>ohlc</code> has open, high, low and close columns. Imports: <code>import numpy as np, pandas as pd</code>.</p>
+  <div class="code"><button type="button" class="copy">Copy</button><pre><code>from scipy.stats import rankdata, norm
+
+u = rankdata(rets[&quot;nifty&quot;]) / (len(rets) + 1)      # each asset&#x27;s own percentile
+v = rankdata(rets[&quot;gold&quot;]) / (len(rets) + 1)
+q = 0.05
+lower_tail = np.mean((u &lt;= q) &amp; (v &lt;= q)) / q      # P(gold in worst 5% | Nifty in worst 5%)
+rho = np.corrcoef(norm.ppf(u), norm.ppf(v))[0, 1]  # Gaussian-copula correlation
+print(f&quot;lower-tail dependence at 5%: {lower_tail:.2f}  (0.05 = independent), rho: {rho:.2f}&quot;)</code></pre></div>
+  
+  <div class="testbox">
+    <div><h3>Try Copulas on real data</h3><p class="muted">The online tool for this model is on its way. New accounts will get 3 free analyses.</p></div>
+    <a class="btn" href="coming-soon.html#copulas">Test this model</a>
+  </div>
+  <h2>Related models</h2>
+  <div class="rels"><a class="rel" href="var-cvar.html"><b>VaR and CVaR</b><span>Estimate how much you could lose on a bad day, and on the worst days.</span></a><a class="rel" href="correlation-clustering.html"><b>Correlation and hierarchical clustering</b><span>Group holdings by how they really move, and spot hidden concentration.</span></a><a class="rel" href="jump-diffusion.html"><b>Jump diffusion</b><span>Add sudden gaps to price simulations, as real markets have.</span></a></div>
+  <nav class="pn" aria-label="Previous and next model"><a href="var-cvar.html"><span>Previous</span>VaR and CVaR</a><a class="next" href="rolling-beta.html"><span>Next</span>Rolling regression and beta</a></nav>
+</article>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <p><span class="reg">Chart Rizz</span> · chartrizz.in · © <span id="year"></span></p>
+      <p>Registered name and SEBI registration number: to be added before launch.</p>
+      <p>Model documentation is for education. It is not investment advice or a recommendation to trade any instrument.</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="../index.html">Home</a>
+      <a href="index.html">Model library</a>
+      <a href="../lab/monte-carlo.html">Monte Carlo simulator</a>
+      <a href="../legal/disclaimer.html">Disclaimer</a>
+      <a href="https://www.youtube.com/@chart_rizz_in">YouTube</a>
+    </nav>
+  </div>
+</footer>
+<script src="../assets/js/site.js?v=2"></script>
+</body>
+</html>
